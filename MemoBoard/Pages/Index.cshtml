@@ -1,0 +1,109 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="container">
+    <div class="row">
+    <div class="col-sm-3">
+        <div class="float-start">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Link</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Link</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Link</a>
+                        <button type="button" onclick="addTask()" class=" btn">Add Task</button>
+                </li>
+            </ul>
+        </div>
+        </div>
+    </div>
+</div>
+<br>
+@section Scripts {
+    <script type="text/javascript">
+    
+        var main = document.querySelector("[role=main]");
+        
+        function deleteRow() 
+        {
+            var allRows = main.querySelectorAll(".row");
+
+            for (var i = 0; i < allRows.length; i++) {
+
+                if (allRows[i].childElementCount == 0)
+                {
+                    allRows[i].remove();
+                }
+            }
+        }
+
+        document.ondragstart = function (ev) 
+        {
+             ev.dataTransfer.setData("div", ev.target.id);
+        };
+
+        document.addEventListener("dragover", function (event) 
+        {
+            event.preventDefault();
+        });
+
+        document.addEventListener("drop", function (event) 
+        {
+            event.preventDefault();
+            var data = event.dataTransfer.getData("div");
+            
+            if (event.target.className == "row") 
+            { 
+                event.target.appendChild(document.getElementById(data));
+            }
+
+            deleteRow();
+        })
+
+    
+        function addTask() 
+        {
+            var row = document.createElement('div');
+            row.className = 'row';
+            var col = document.createElement('div');
+            col.className = 'col-sm-3';
+            var id = "id" + Math.random().toString(16).slice(2)
+            col.setAttribute('id', 'Col' + id);
+            col.draggable = true;
+            var card = document.createElement('div');
+            card.className = 'card';
+            card.clientWidth = 400;
+            card.clientHeight = 700;
+            var cardImage = document.createElement("img");
+            cardImage.className = 'card-img-top';
+            var cardBody = document.createElement('div');
+            cardBody.className = 'card-body';
+            var cardTitle = document.createElement('h4');
+            cardTitle.className = 'card-title';
+            var cardText = document.createElement('p');
+            cardText.className = 'card-text';
+       
+            main.append(row);
+            row.append(col);
+            col.append(card);
+            card.append(cardBody);
+            cardBody.append(cardTitle);
+            cardBody.append(cardText);
+        }
+
+    </script>
+
+}
+
+
+
+
+
+
+
